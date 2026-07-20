@@ -3,35 +3,36 @@
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $name = $_POST["name"];
-    $email = $_POST["email"];
+    $password = $_POST["password"];
+    $gender = $_POST["gender"] ?? "";
+    $department = $_POST["department"];
+    $address = $_POST["address"];
+    $hobbies = $_POST["hobbies"] ?? [];
 
-    if (empty($name) || empty($email)) {
+    if (empty($name) || empty($password) || empty($gender) ||
+        empty($department) || empty($address) || empty($hobbies)) {
 
-        // Negative Response
         echo "<h2>Form Submission Failed</h2>";
         echo "Please fill in all the fields.";
 
-    }
-    elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    } else {
 
-        // Negative Response
-        echo "<h2>Invalid Email</h2>";
-        echo "Please enter a valid email address.";
-
-    }
-    else {
-
-        // Positive Response
         echo "<h2>Form Submitted Successfully</h2>";
-        echo "Name: " . $name . "<br>";
-        echo "Email: " . $email;
+        echo "Name: $name <br>";
+        echo "Password: $password <br>";
+        echo "Gender: $gender <br>";
+        echo "Hobbies: " . implode(", ", $hobbies) . "<br>";
+        echo "Department: $department <br>";
+        echo "Address: $address";
 
     }
 
 } else {
-
     echo "Invalid Request.";
-
 }
 
 ?>
+       
+   
+
+   
